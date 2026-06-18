@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Request a Travel Quote — Tailored Lux Stays</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap');
+  html,body{margin:0;padding:0;background:transparent;}
+  #tls-quote-form{--navy:#1D2D44;--cream:#f5efe5;--band:#e9e0cf;--line:#1D2D44;--err:#b23b3b;
+    max-width:760px;margin:0 auto;background:var(--cream);border-radius:18px;overflow:hidden;
+    box-shadow:0 10px 40px rgba(29,45,68,.12);font-family:Georgia,'Times New Roman',serif;color:var(--navy);}
+  #tls-quote-form .tls-head{background:var(--band);padding:34px 30px 26px;text-align:center;}
+  #tls-quote-form h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:30px;margin:0 0 8px;color:var(--navy);}
+  #tls-quote-form .tls-sub{font-size:16px;margin:0;color:var(--navy);opacity:.85;}
+  #tls-quote-form .tls-body{padding:28px 30px 34px;}
+  #tls-quote-form .tls-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;}
+  #tls-quote-form .tls-col{flex:1;min-width:220px;}
+  #tls-quote-form label{display:block;font-weight:700;font-size:15px;margin-bottom:7px;}
+  #tls-quote-form .req{color:var(--err);}
+  #tls-quote-form input[type=text],#tls-quote-form input[type=email],#tls-quote-form input[type=tel],#tls-quote-form textarea{
+    width:100%;box-sizing:border-box;background:#fff;border:1.5px solid var(--line);border-radius:9px;
+    padding:13px 14px;font-family:inherit;font-size:15px;color:var(--navy);}
+  #tls-quote-form input:focus,#tls-quote-form textarea:focus{outline:none;border-color:#3a5278;box-shadow:0 0 0 3px rgba(29,45,68,.12);}
+  #tls-quote-form .hint{font-size:12.5px;margin-top:6px;opacity:.7;}
+  #tls-quote-form textarea{min-height:170px;resize:vertical;}
+  #tls-quote-form .tls-consent{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px;}
+  #tls-quote-form .tls-consent input{margin-top:4px;width:18px;height:18px;flex-shrink:0;}
+  #tls-quote-form .tls-consent label{font-weight:400;font-size:13.5px;line-height:1.5;margin:0;}
+  #tls-quote-form .tls-consent a{color:var(--navy);text-decoration:underline;}
+  #tls-quote-form .tls-submit{text-align:center;}
+  #tls-quote-form button{background:var(--navy);color:#fff;font-family:'Playfair Display',Georgia,serif;font-weight:700;
+    font-size:17px;border:none;border-radius:10px;padding:15px 42px;cursor:pointer;transition:opacity .15s;}
+  #tls-quote-form button:hover{opacity:.9;}
+  #tls-quote-form button:disabled{opacity:.55;cursor:default;}
+  #tls-quote-form .tls-msg{display:none;padding:16px 18px;border-radius:10px;font-size:15px;margin-bottom:18px;}
+  #tls-quote-form .tls-msg.ok{display:block;background:#e7f1e8;color:#205c2c;border:1px solid #9cc7a3;}
+  #tls-quote-form .tls-msg.bad{display:block;background:#f7e7e7;color:#8a2b2b;border:1px solid #d3a0a0;}
+  #tls-quote-form .tls-hp{position:absolute;left:-9999px;top:-9999px;}
+</style>
+</head>
+<body>
+<div id="tls-quote-form">
+  <div class="tls-head">
+    <h2>Request a Travel Quote</h2>
+    <p class="tls-sub">Tell us about your trip and we&rsquo;ll be in touch with personalized options.</p>
+  </div>
+
+  <div class="tls-body">
+    <div class="tls-msg" id="tls-result"></div>
+
+    <form id="tls-form">
+      <input type="checkbox" name="botcheck" class="tls-hp" tabindex="-1" autocomplete="off">
+
+      <div class="tls-row">
+        <div class="tls-col">
+          <label>Name <span class="req">*</span></label>
+          <input type="text" name="First Name" required>
+          <div class="hint">First Name</div>
+        </div>
+        <div class="tls-col">
+          <label>&nbsp;</label>
+          <input type="text" name="Last Name" required>
+          <div class="hint">Last Name</div>
+        </div>
+      </div>
+
+      <div class="tls-row">
+        <div class="tls-col">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" name="Email" placeholder="example@example.com" required>
+        </div>
+      </div>
+
+      <div class="tls-row">
+        <div class="tls-col">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" name="Phone" placeholder="(000) 000-0000" required>
+          <div class="hint">Please enter a valid phone number.</div>
+        </div>
+      </div>
+
+      <div class="tls-consent">
+        <input type="checkbox" id="tls-sms" name="sms_optin">
+        <label for="tls-sms">Optional: I&rsquo;d like to receive marketing text messages with travel offers, deals,
+          and promotions from Tailored Lux Stays at the number provided. Message frequency varies.
+          Msg &amp; data rates may apply. Reply STOP to opt out or HELP for help. View our
+          <a href="https://tailoredluxstays.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> and
+          <a href="https://tailoredluxstays.com/sms-policy/" target="_blank" rel="noopener">SMS Policy</a>.</label>
+      </div>
+
+      <div class="tls-row">
+        <div class="tls-col">
+          <label>Tell us about your trip</label>
+          <textarea name="Trip Details" placeholder="Destinations, dates, number of travelers, budget, special occasions&hellip;"></textarea>
+        </div>
+      </div>
+
+      <div class="tls-submit">
+        <button type="submit" id="tls-btn">Submit Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ACCESS_KEY = "530349f1-e0da-44a5-add8-37103a384822";
+  var form = document.getElementById('tls-form');
+  var btn  = document.getElementById('tls-btn');
+  var out  = document.getElementById('tls-result');
+
+  // Tell the parent page how tall we are, so the iframe can resize to fit.
+  function postHeight(){
+    var el = document.getElementById('tls-quote-form');
+    var h = (el ? el.offsetHeight : document.body.scrollHeight) + 24;
+    if (window.parent) window.parent.postMessage({ tlsFormHeight: h }, '*');
+  }
+  window.addEventListener('load', postHeight);
+  window.addEventListener('resize', postHeight);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    out.className='tls-msg'; out.textContent='';
+    btn.disabled=true; btn.textContent='Sending…';
+
+    var fd = new FormData(form);
+    var payload = {
+      access_key: ACCESS_KEY,
+      subject: "New Travel Quote Request — Tailored Lux Stays",
+      from_name: "Tailored Lux Stays Website",
+      "First Name": fd.get('First Name') || '',
+      "Last Name":  fd.get('Last Name')  || '',
+      "Email":      fd.get('Email')      || '',
+      "Phone":      fd.get('Phone')      || '',
+      "SMS Marketing Consent": (document.getElementById('tls-sms').checked ? 'YES — opted in' : 'No'),
+      "Consent Captured At": new Date().toString(),
+      "Trip Details": fd.get('Trip Details') || '',
+      "Submitted From": (document.referrer || location.href),
+      botcheck: fd.get('botcheck') ? true : false
+    };
+
+    fetch('https://api.web3forms.com/submit', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data.success){
+        form.style.display='none';
+        out.className='tls-msg ok';
+        out.textContent='Thank you! Your request has been received — we’ll be in touch shortly with personalized options.';
+      } else {
+        out.className='tls-msg bad';
+        out.textContent='Sorry, something went wrong. Please try again, or email us directly.';
+        btn.disabled=false; btn.textContent='Submit Request';
+      }
+      postHeight();
+    })
+    .catch(function(){
+      out.className='tls-msg bad';
+      out.textContent='Network error — please try again in a moment.';
+      btn.disabled=false; btn.textContent='Submit Request';
+      postHeight();
+    });
+  });
+})();
+</script>
+</body>
+</html>
