@@ -107,6 +107,7 @@
 <script>
 (function(){
   var ACCESS_KEY = "530349f1-e0da-44a5-add8-37103a384822";
+  var SHEET_URL  = "https://script.google.com/macros/s/AKfycbw-mQbBpdP19D3DxV1E3HfvAXc8rDHQxOlp0c57buoe0hIVCoV2rzLK7oDV1x7oDj4C/exec";
   var form = document.getElementById('tls-form');
   var btn  = document.getElementById('tls-btn');
   var out  = document.getElementById('tls-result');
@@ -140,6 +141,16 @@
       "Submitted From": (document.referrer || location.href),
       botcheck: fd.get('botcheck') ? true : false
     };
+
+    // Also log to the Google Sheet — fire-and-forget. no-cors + text/plain avoids a
+    // CORS preflight; we don't need to read Apps Script's response.
+    try {
+      fetch(SHEET_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {}
 
     fetch('https://api.web3forms.com/submit', {
       method:'POST',
