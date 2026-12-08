@@ -163,6 +163,7 @@
         form.style.display='none';
         out.className='tls-msg ok';
         out.textContent='Thank you! Your request has been received — we’ll be in touch shortly with personalized options.';
+        try { if (window.parent) window.parent.postMessage({ tlsLead: true }, '*'); } catch (err) {}
       } else {
         out.className='tls-msg bad';
         out.textContent='Sorry, something went wrong. Please try again, or email us directly.';
