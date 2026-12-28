@@ -56,28 +56,28 @@
       <div class="tls-row">
         <div class="tls-col">
           <label>Name <span class="req">*</span></label>
-          <input type="text" name="First Name" required>
-          <div class="hint">First Name</div>
+          <input id="tls-first-name" type="text" name="First Name" aria-labelledby="tls-first-name-label" autocomplete="given-name" required>
+          <div class="hint" id="tls-first-name-label">First Name</div>
         </div>
         <div class="tls-col">
           <label>&nbsp;</label>
-          <input type="text" name="Last Name" required>
-          <div class="hint">Last Name</div>
+          <input id="tls-last-name" type="text" name="Last Name" aria-labelledby="tls-last-name-label" autocomplete="family-name" required>
+          <div class="hint" id="tls-last-name-label">Last Name</div>
         </div>
       </div>
 
       <div class="tls-row">
         <div class="tls-col">
-          <label>Email <span class="req">*</span></label>
-          <input type="email" name="Email" placeholder="example@example.com" required>
+          <label for="tls-email">Email <span class="req">*</span></label>
+          <input id="tls-email" type="email" name="Email" placeholder="example@example.com" autocomplete="email" required>
         </div>
       </div>
 
       <div class="tls-row">
         <div class="tls-col">
-          <label>Phone Number <span class="req">*</span></label>
-          <input type="tel" name="Phone" placeholder="(000) 000-0000" required>
-          <div class="hint">Format: (000) 000-0000.</div>
+          <label for="tls-phone">Phone Number <span class="req">*</span></label>
+          <input id="tls-phone" type="tel" name="Phone" placeholder="(000) 000-0000" autocomplete="tel" aria-describedby="tls-phone-format" required>
+          <div class="hint" id="tls-phone-format">Format: (000) 000-0000.</div>
         </div>
       </div>
 
@@ -92,8 +92,8 @@
 
       <div class="tls-row">
         <div class="tls-col">
-          <label>Tell us about your trip</label>
-          <textarea name="Trip Details" placeholder="Destinations, dates, number of travelers, budget, special occasions&hellip;"></textarea>
+          <label for="tls-trip-details">Tell us about your trip</label>
+          <textarea id="tls-trip-details" name="Trip Details" placeholder="Destinations, dates, number of travelers, budget, special occasions&hellip;"></textarea>
         </div>
       </div>
 
